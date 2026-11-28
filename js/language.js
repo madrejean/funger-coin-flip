@@ -10,6 +10,7 @@ const translations = {
         "statsMenuDecorationLine0": "ОРЁЛ",
         "statsMenuDecorationLine1": "РЕШКА",
         "statsMenuDecorationLine2": "ИЛИ",
+        "coinCountLabel": "МОНЕТ",
     },
     "en": {
         "title": "LUCKY COIN",
@@ -21,6 +22,7 @@ const translations = {
         "statsMenuDecorationLine0": "HEADS",
         "statsMenuDecorationLine1": "TAILS",
         "statsMenuDecorationLine2": "OR",
+        "coinCountLabel": "COINS",
     }
 };
 

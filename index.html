@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="js/language.js"></script>
+    <script src="js/animations.js"></script>
     <link rel="icon" type="image/x-icon" href="assets/favicon.gif">
 
     <link rel="preload" as="image" href="assets/animations/coin_flip/0.png">
@@ -124,7 +125,6 @@
     const resultTailsLabel = document.getElementById("resultTailsLabel");
     const statsMenu = document.getElementById("statsMenu");
     const root = document.documentElement;
-    const animationsJson = loadAnimationsJson();
 
     const animationMsDelay = 78;
     var speedMultiplier = 1.0;
@@ -181,19 +181,16 @@
 
     // Tosses every coin at the same time, restarting any that are still mid-air.
     function flipAll() {
-        animationsJson.then(data => {
-            if (!data) { console.log("no data"); return; }
-            var coins = Array.from(document.getElementsByClassName("coinPicture"));
-            if (coins.length == 0) return;
+        var coins = Array.from(document.getElementsByClassName("coinPicture"));
+        if (coins.length == 0) return;
 
-            flipAudioPlayer.pause();
-            flipAudioPlayer.currentTime = 0;
-            flipAudioPlayer.playbackRate = speedMultiplier;
-            flipAudioPlayer.play().catch(() => {});
+        flipAudioPlayer.pause();
+        flipAudioPlayer.currentTime = 0;
+        flipAudioPlayer.playbackRate = speedMultiplier;
+        flipAudioPlayer.play().catch(() => {});
 
-            for (let coin of coins) flipCoin(coin, data);
-            updateTitle();
-        });
+        for (let coin of coins) flipCoin(coin, COIN_ANIMATIONS);
+        updateTitle();
     }
 
     // title shows a waiting animation while coins are in the air, then the result
@@ -221,18 +218,6 @@
         resultTailsLabel.textContent = coins.filter(c => c.dataset.result == "tails").length;
     }
 
-    function loadAnimationsJson() {
-        return fetch(`./assets/animations/animations.json`)
-            .then(response => {
-                if (!response.ok) {
-                    return null;
-                }
-                return response.json();
-            })
-            .catch(error => {
-                return null;
-            });
-    }
     function getRandomInclusive(min, max) {
         min = Math.ceil(min);
         max = Math.floor(max);
